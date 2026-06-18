@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mini Web RAG</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="side-panel" aria-label="RAG controls">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">R</div>
+          <div>
+            <h1>Mini Web RAG</h1>
+            <p id="runtimeStatus">Checking runtime...</p>
+          </div>
+        </div>
+
+        <form id="ragForm" class="control-stack">
+          <label class="field">
+            <span>Question</span>
+            <textarea id="question" rows="7" required placeholder="Ask something that needs current web context"></textarea>
+          </label>
+
+          <label class="field">
+            <span>Source URLs</span>
+            <textarea id="urls" rows="5" placeholder="Optional, one URL per line"></textarea>
+          </label>
+
+          <div class="split-fields">
+            <label class="field">
+              <span>Search results</span>
+              <input id="resultCount" type="number" min="1" max="10" value="5" />
+            </label>
+            <label class="field">
+              <span>Top chunks</span>
+              <input id="topK" type="number" min="1" max="12" value="5" />
+            </label>
+          </div>
+
+          <label class="toggle-row">
+            <input id="useReranker" type="checkbox" checked />
+            <span>Rerank retrieved chunks</span>
+          </label>
+
+          <button id="submitButton" class="primary-action" type="submit">
+            <span class="button-icon" aria-hidden="true">↵</span>
+            Ask RAG
+          </button>
+        </form>
+      </aside>
+
+      <section class="workspace" aria-live="polite">
+        <div class="answer-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Answer</p>
+              <h2 id="answerTitle">Ready</h2>
+            </div>
+            <div id="requestState" class="state-pill">Idle</div>
+          </div>
+          <div id="answerBody" class="answer-body empty-state">
+            Your grounded response will appear here.
+          </div>
+        </div>
+
+        <div class="lower-grid">
+          <section class="info-panel">
+            <div class="panel-header compact">
+              <h3>Sources</h3>
+              <span id="sourceCount">0</span>
+            </div>
+            <div id="sourcesList" class="list-stack empty-list">No sources yet.</div>
+          </section>
+
+          <section class="info-panel">
+            <div class="panel-header compact">
+              <h3>Retrieved Context</h3>
+              <span id="chunkCount">0</span>
+            </div>
+            <div id="contextList" class="list-stack empty-list">No chunks yet.</div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

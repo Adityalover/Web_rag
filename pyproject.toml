@@ -1,0 +1,26 @@
+[project]
+name = "mini-web-rag"
+version = "0.1.0"
+description = "A compact Web RAG pipeline with search, extraction, retrieval, optional reranking, and citations."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "beautifulsoup4>=4.12.0",
+    "openai>=1.40.0",
+    "python-dotenv>=1.0.0",
+    "requests>=2.31.0",
+]
+
+[project.scripts]
+web-rag = "web_rag.cli:main"
+web-rag-app = "web_rag.web_app:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+web_rag = ["static/*"]
